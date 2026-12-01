@@ -1,0 +1,22 @@
+services:
+  lan-messenger:
+    image: lan-messenger:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lan-messenger
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PORT=${PORT:-3000}
+      - DB_PATH=/app/data/messenger.db
+    volumes:
+      - messenger_data:/app/data
+
+volumes:
+  messenger_data:
+
