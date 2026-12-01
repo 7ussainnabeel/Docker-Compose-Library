@@ -9,7 +9,6 @@ Thumbs.db
 
 # Environment variables
 .env
-.env.*
 
 # Node.js / Backend & Frontend
 node_modules/
